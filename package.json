@@ -1,5 +1,5 @@
 {
-  "name": "base64-encoder-decoder",
+  "name": "encoding-toolbox",
   "version": "0.1.0",
   "private": true,
   "scripts": {
