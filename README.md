@@ -29,6 +29,16 @@
 - **一键复制**：支持复制 MD5 哈希值
 - **安全提示**：提供 MD5 安全性相关的使用建议
 
+### 📱 二维码生成工具
+- **手动生成**：输入文本后点击按钮生成二维码，避免频繁生成
+- **多种纠错级别**：支持 L、M、Q、H 四种纠错级别，适应不同使用环境
+- **高质量输出**：生成高分辨率二维码，支持打印使用
+- **下载功能**：一键下载 PNG 格式二维码图片
+- **剪贴板复制**：支持将二维码图片复制到剪贴板
+- **生成历史**：记录最近5次生成记录，便于重复使用
+- **快速测试**：内置网址、邮箱、电话、WiFi等常用格式预设
+- **智能验证**：自动验证输入长度和格式，防止生成失败
+
 ## 🎨 界面特色
 
 - **现代化设计**：采用 shadcn/ui 组件库，界面简洁美观
@@ -47,6 +57,7 @@
 - **组件库**：shadcn/ui
 - **图标库**：Lucide React
 - **构建工具**：Next.js 内置构建系统
+- **容器化**：Docker & Docker Compose
 
 ## 📦 项目结构
 
@@ -65,13 +76,17 @@
 │   │   ├── label.tsx     # 标签组件
 │   │   └── textarea.tsx  # 文本域组件
 │   ├── base64-converter.tsx  # Base64 编解码组件
-│   └── md5-hasher.tsx       # MD5 加密组件
+│   ├── md5-hasher.tsx       # MD5 加密组件
+│   └── qr-code-generator.tsx # 二维码生成组件
 ├── lib/                  # 工具函数
 │   └── utils.ts          # 通用工具函数
 ├── public/               # 静态资源
 ├── package.json          # 项目依赖配置
 ├── tailwind.config.js    # TailwindCSS 配置
 ├── tsconfig.json         # TypeScript 配置
+├── Dockerfile.simple     # Docker 构建配置
+├── docker-compose.yml    # Docker Compose 配置
+├── next.config.js        # Next.js 配置（包含 Docker 优化）
 └── README.md            # 项目说明文档
 ```
 
@@ -80,15 +95,18 @@
 ### 环境要求
 - Node.js 18.0 或更高版本
 - npm 或 yarn 包管理器
+- Docker（可选，用于容器化部署）
 
-### 安装依赖
+### 本地开发
+
+#### 安装依赖
 ```bash
 npm install
 # 或
 yarn install
 ```
 
-### 开发模式运行
+#### 开发模式运行
 ```bash
 npm run dev
 # 或
@@ -97,7 +115,7 @@ yarn dev
 
 访问 [http://localhost:3000](http://localhost:3000) 查看应用。
 
-### 生产构建
+#### 生产构建
 ```bash
 npm run build
 npm start
@@ -105,6 +123,40 @@ npm start
 yarn build
 yarn start
 ```
+
+### Docker 部署
+
+#### 使用 Docker Compose（推荐）
+```bash
+# 构建并启动服务
+docker-compose up -d
+
+# 停止服务
+docker-compose down
+
+# 重新构建并启动
+docker-compose up --build -d
+```
+
+#### 使用 Docker 命令
+```bash
+# 构建镜像
+docker build -f Dockerfile.simple -t encoding-toolbox .
+
+# 运行容器
+docker run -d -p 3000:3000 --name encoding-toolbox encoding-toolbox
+
+# 停止容器
+docker stop encoding-toolbox
+
+# 重新启动容器
+docker start encoding-toolbox
+
+# 查看容器日志
+docker logs encoding-toolbox
+```
+
+部署完成后，访问 [http://localhost:3000](http://localhost:3000) 查看应用。
 
 ## 📖 使用说明
 
@@ -124,6 +176,16 @@ yarn start
    - 使用"快速测试"中的常用文本
    - 点击复制按钮复制 MD5 值
    - 查看"加密历史"管理之前的加密记录
+
+### 二维码生成
+1. 在输入框中输入要生成二维码的文本内容
+2. 点击"生成二维码"按钮生成预览
+3. **纠错级别**：可以选择不同的纠错级别以适应使用环境
+4. **快速操作**：
+   - 使用"快速测试"中的预设格式（网址、邮箱、电话、WiFi等）
+   - 点击"复制"按钮将二维码复制到剪贴板
+   - 点击"下载"按钮保存高分辨率PNG图片
+   - 查看"生成历史"重复使用之前的二维码
 
 ## 🔧 自定义配置
 
@@ -156,16 +218,25 @@ npx shadcn-ui@latest add [component-name]
 4. 推送到分支 (`git push origin feature/AmazingFeature`)
 5. 打开一个 Pull Request
 
+## � Docker 特性
+
+- **多阶段构建**：优化镜像大小和构建效率
+- **生产优化**：使用 Next.js standalone 输出模式
+- **安全配置**：非 root 用户运行，最小权限原则
+- **快速部署**：一键启动完整应用环境
+- **容器管理**：支持 Docker Compose 编排
+
 ## 📝 开发计划
 
 - [ ] 添加 URL 编解码功能
 - [ ] 添加 SHA-256 哈希加密
 - [ ] 添加 JWT Token 解析工具
 - [ ] 添加 JSON 格式化工具
-- [ ] 添加二维码生成器
+- [x] 添加二维码生成器
 - [ ] 支持文件上传和批量处理
 - [ ] 添加更多主题选项
 - [ ] 国际化支持
+- [x] Docker 容器化部署
 
 ## ⚠️ 安全提示
 

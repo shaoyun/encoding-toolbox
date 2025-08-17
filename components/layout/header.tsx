@@ -3,7 +3,7 @@
 import { useState } from 'react'
 import { Button } from '@/components/ui/button'
 import { Card } from '@/components/ui/card'
-import { Hash, FileText, Menu, X } from 'lucide-react'
+import { Hash, FileText, Menu, X, QrCode } from 'lucide-react'
 
 interface HeaderProps {
   activeTab: string
@@ -25,6 +25,12 @@ export default function Header({ activeTab, onTabChange }: HeaderProps) {
       name: 'MD5 加密',
       icon: Hash,
       description: 'MD5哈希加密'
+    },
+    {
+      id: 'qrcode',
+      name: '二维码生成',
+      icon: QrCode,
+      description: '文本转二维码'
     }
   ]
 

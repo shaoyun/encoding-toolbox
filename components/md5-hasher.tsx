@@ -269,10 +269,9 @@ export default function MD5Hasher() {
                 <Textarea
                   id="input"
                   placeholder="请输入要加密的文本内容..."
-                  value={inputText}
+                  value={showInput ? inputText : '•'.repeat(inputText.length)}
                   onChange={(e) => setInputText(e.target.value)}
                   className="min-h-[120px] resize-none"
-                  type={showInput ? "text" : "password"}
                 />
                 <div className="text-sm text-muted-foreground">
                   字符数: {inputText.length}
